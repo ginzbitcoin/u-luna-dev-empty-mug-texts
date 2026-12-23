@@ -4,12 +4,14 @@ TEXT = "it's your empty mug, 3pm. you've checked me twice, i'm still not magic. 
 
 
 def main() -> None:
-    output = Path("/output/entry.txt")
-    try:
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(TEXT, encoding="utf-8")
-    except OSError:
-        Path("entry.txt").write_text(TEXT, encoding="utf-8")
+    if not 1 <= len(TEXT) <= 160 or "\n" in TEXT:
+        raise ValueError("entry must be one line of 1 to 160 characters")
+    for output in (Path("/output/entry.txt"), Path("entry.txt")):
+        try:
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(TEXT, encoding="utf-8")
+        except OSError:
+            continue
     print(TEXT)
 
 
